@@ -1,76 +1,83 @@
-[![English](https://img.shields.io/badge/README-English-24292f?style=for-the-badge)](./README.md) [![한국어](https://img.shields.io/badge/README-%ED%95%9C%EA%B5%AD%EC%96%B4-24292f?style=for-the-badge)](./README.ko.md)
+<p align="center">
+  <a href="./README.md">English</a> |
+  <strong>한국어</strong> |
+  <a href="./README.ja.md">日本語</a> |
+  <a href="./README.zh-CN.md">简体中文</a> |
+  <a href="./README.es.md">Español</a> |
+  <a href="./README.de.md">Deutsch</a> |
+  <a href="./README.fr.md">Français</a>
+</p>
+
+<h1 align="center">Antigravity IDE 한국어 언어팩 패처</h1>
 
 <p align="center">
-  <h1 align="center">Antigravity IDE 한글 언어팩 패처</h1>
-  <p align="center">
-    <strong>Google Antigravity IDE (VS Code 기반 코어 및 AI 에이전트 UI) 완전 한글화 도구</strong>
-  </p>
+  <strong>Google Antigravity IDE용 한국어 현지화 (한글 패치 / 한국어 언어팩): 에디터 UI, 메뉴, AI 에이전트 패널</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Antigravity_IDE-Korean_Patch-blue?style=for-the-badge&logo=visualstudiocode" alt="Antigravity IDE" />
-  <img src="https://img.shields.io/badge/플랫폼-Windows-0078D6?style=for-the-badge&logo=windows" alt="Windows" />
-  <img src="https://img.shields.io/badge/Node.js-v16+-339933?style=for-the-badge&logo=node.js" alt="Node.js" />
-  <img src="https://img.shields.io/badge/라이선스-MIT-green?style=for-the-badge" alt="License" />
+  <img src="https://img.shields.io/badge/Antigravity_IDE-Korean_Patch-blue?style=for-the-badge&logo=visualstudiocode" alt="Antigravity IDE Korean patch" />
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows" alt="Windows" />
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D16-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 16 or newer" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
 </p>
 
----
+**Antigravity IDE 한국어 언어팩 패처**는 Google **Antigravity IDE**를 한국어로 번역합니다 (Antigravity 한글화). 공식 VS Code 한국어 언어팩은 기본 에디터를 다루지만, Antigravity 자체의 AI 에이전트 화면은 영어로 남습니다. 이 패처는 `ms-ceintl.vscode-language-pack-ko`의 한국어 번역을 에디터 메시지 파일에 채운 뒤, 워크벤치, Jetski Agent UI, 내장 Antigravity 확장에서 Antigravity 전용 문자열을 바꿉니다.
 
-## 📖 개요
+Marketplace 확장이 아니라 파일 패처입니다. Antigravity IDE 설치 안의 파일을 수정하고, 나중에 영어로 되돌릴 수 있도록 각 원본의 `.bak` 복사본을 보관합니다.
 
-**Antigravity IDE 한글 언어팩 패처**는 Google의 **Antigravity IDE**를 위한 종합 한국어 번역 패치 도구입니다.
+## 기능
 
-공식 VS Code 한국어 언어팩만으로는 에디터 기본 요소만 번역되고, Antigravity IDE의 핵심인 AI 기능(Jetski Agent, 캐스케이드 사이드바, 에이전트 보안 모드, 커스텀 규칙 및 워크플로 등)은 영문으로 유지됩니다.  
-본 도구는 에디터 코어뿐만 아니라 독점 AI 에이전트 UI까지 자연스러운 한국어로 완벽하게 번역해 줍니다.
+- **에디터 코어 한국어화**: 설치된 VS Code 한국어 언어팩의 번역을 `out/nls.messages.json`에 기록합니다 (메뉴, 명령, 대화 상자).
+- **에이전트 UI 한국어화**: Agent 및 Cascade 패널 텍스트, 대화 기록, Rules, Workflows, Skills, Plugins, Customizations, MCP 서버 컨트롤을 번역합니다.
+- **에이전트 보안 설정 한국어화**: Agent security mode (Full access, Sandboxed, Strict), 터미널 명령 자동 실행, 검토 정책, 파일 접근 레이블.
+- **내장 확장 문자열**: `extensions/antigravity/package.json`의 Antigravity 명령 제목, Workflow Editor 및 Rule Editor 이름, 여러 설정 설명을 번역합니다.
+- **체크섬 갱신**: 패치 후 `product.json`의 SHA-256 항목을 다시 계산합니다. *"installation appears to be corrupt"* 검사가 비교하는 값이 이것입니다.
+- **백업 및 복원**: 첫 변경 전에 `.bak` 복사본을 저장하고, `restore.bat`가 이를 다시 복사합니다.
 
----
+## 요구 사항
 
-## ✨ 주요 특징
+1. **Antigravity IDE**가 설치되어 있어야 합니다 ([antigravity.google](https://antigravity.google)).
+2. **Node.js 16 이상** (`package.json`에 `"node": ">=16"`으로 선언됨)이 `PATH`에서 `node`로 실행 가능해야 합니다.
+3. Antigravity IDE 안에 **Korean Language Pack for Visual Studio Code**가 설치되어 있어야 합니다:
+   1. Antigravity IDE를 엽니다.
+   2. `Ctrl + Shift + X`로 Extensions를 엽니다.
+   3. `Korean Language Pack for Visual Studio Code`를 검색해 설치합니다.
 
-- 🌐 **에디터 코어 전체 한글화**: 공식 VS Code 한국어 언어팩(`ms-ceintl.vscode-language-pack-ko`)과 연동하여 메뉴, 알림, 명령어를 한글화합니다.
-- 🤖 **Antigravity AI 에이전트 UI 번역**: Jetski Agent 캔버스, 에이전트 보안 모드(Full access, Strict 등), 터미널 자동 실행 정책, 규칙(Rules), 스킬(Skills), 워크플로(Workflows)까지 한글화합니다.
-- 🔒 **체크섬 자동 수정**: 수정된 파일들의 SHA-256 체크섬을 계산하여 `product.json`에 반영하므로, VS Code 기반 특유의 *"설치 파일이 손상되었습니다(Installation is corrupt)"* 경고가 뜨지 않습니다.
-- ⚡ **원클릭 설치 및 복구**: 더블 클릭 한 번으로 실행되는 배치 파일(`apply_all.bat`, `restore.bat`)을 제공합니다.
-- 🛡️ **개인정보 보호 및 동적 경로**: 특정 사용자 계정명이 하드코딩되지 않고 시스템 환경변수를 통해 경로를 자동 감지합니다.
-- 🔄 **안전한 백업**: 파일 수정 전 자동으로 `.bak` 백업본을 생성하므로 언제든 원래 상태로 100% 되돌릴 수 있습니다.
+코어 단계는 `~/.antigravity-ide/extensions` 및 `~/.vscode/extensions` 아래에서 `ms-ceintl.vscode-language-pack-ko-*/translations/main.i18n.json`을 찾습니다.
 
----
+원클릭 스크립트는 Windows 배치 파일입니다. `src/lib/paths.js`의 설치 경로 조회는 다음 Windows 위치를 확인합니다:
 
-## 📋 사전 준비
+- `%LOCALAPPDATA%\Programs\Antigravity IDE\resources\app`
+- `%ProgramFiles%\Antigravity IDE\resources\app`
+- `%ProgramFiles(x86)%\Antigravity IDE\resources\app`
 
-패치를 적용하기 전에 아래 사항이 준비되어 있어야 합니다:
+## 한국어 패치 설치 (Windows)
 
-1. **[Antigravity IDE](https://antigravity.google)**가 설치되어 있어야 합니다.
-2. **[Node.js](https://nodejs.org)** (v16.0.0 이상)가 설치되어 있어야 합니다.
-3. Antigravity IDE 내부에서 **VS Code 한국어 언어팩**을 먼저 설치해주세요:
-   - Antigravity IDE 실행
-   - 확장 프로그램 단축키 `Ctrl + Shift + X` 누르기
-   - 검색창에 **`Korean Language Pack for Visual Studio Code`** 검색 후 **설치(Install)** 클릭
+### 방법 A: `apply_all.bat`
 
----
+1. Antigravity IDE를 완전히 종료합니다.
+2. 저장소를 가져옵니다:
 
-## 🚀 빠른 시작 (Windows)
-
-### 방법 A: 원클릭 배치 파일 실행 (가장 추천)
-
-1. 실행 중인 **Antigravity IDE를 완전히 종료**합니다.
-2. 이 저장소를 다운로드하거나 클론합니다:
    ```bash
    git clone https://github.com/homesweetlove/antigravity-korean-langpack.git
    cd antigravity-korean-langpack
    ```
-3. **`apply_all.bat`** 파일을 더블 클릭하여 실행합니다.
-4. 패치가 완료되면 Antigravity IDE를 다시 실행합니다.
 
----
+   또는 GitHub에서 ZIP을 내려받아 압축을 풉니다.
+3. `apply_all.bat`를 더블 클릭하거나 Command Prompt에서 실행합니다.
+4. `[OK] Patch completed successfully!`가 출력되면 Antigravity IDE를 다시 시작하거나, Command Palette (`Ctrl + Shift + P`)에서 **Developer: Reload Window**를 실행합니다.
 
-### 방법 B: Node.js / NPM으로 실행
+### 방법 B: npm 또는 Node.js
+
+Antigravity IDE를 종료한 상태에서 저장소 폴더에서:
 
 ```bash
-# 전체 패치 일괄 적용
 npm run patch
+```
 
-# 또는 각 단계를 순서대로 개별 실행:
+`npm run patch`는 `node src/apply.js`를 실행하며, 다음 단계를 순서대로 실행하고 첫 실패에서 멈춥니다:
+
+```bash
 node src/patches/core.js
 node src/patches/workbench.js
 node src/patches/jetski.js
@@ -78,31 +85,95 @@ node src/patches/extension.js
 node src/fix-checksums.js
 ```
 
----
+체크섬만 새로 고치려면:
 
-## ⏪ 원본(영어) 복구 방법
+```bash
+npm run fix-checksums
+```
 
-원래의 순정 영문 버전으로 되돌리려면:
+## 제거: 영어 UI 복원
 
 1. Antigravity IDE를 종료합니다.
-2. **`restore.bat`** 파일을 더블 클릭하여 실행합니다. (또는 `npm run restore` / `node src/restore.js` 실행)
-3. 생성되어 있던 `.bak` 원본 백업 파일로 자동 복구됩니다.
+2. `restore.bat`를 더블 클릭하거나 `npm run restore`를 실행합니다 (`node src/restore.js`와 동일).
+3. Antigravity IDE를 다시 시작합니다.
 
----
+`src/restore.js`는 존재하는 각 `.bak` 파일을 패치된 파일 위에 다시 복사하고, 복원한 파일 수를 출력합니다. `.bak` 파일은 그대로 둡니다. 백업이 없으면 해당 파일은 건너뜁니다.
 
-## 📁 프로젝트 구조
+## 패치 동작 방식
+
+```mermaid
+flowchart LR
+  A["apply_all.bat<br/>or npm run patch"] --> B["core.js<br/>nls.messages.json"]
+  B --> C["workbench.js<br/>workbench.desktop.main.js"]
+  C --> D["jetski.js<br/>jetskiAgent/main.js"]
+  D --> E["extension.js<br/>antigravity/package.json"]
+  E --> F["fix-checksums.js<br/>product.json"]
+  F --> G["Restart or reload<br/>Antigravity IDE"]
+```
+
+| 구성 요소 | IDE `resources/app` 폴더 아래 파일 | 변경 내용 |
+| :--- | :--- | :--- |
+| 코어 메시지 | `out/nls.messages.json` | 한국어 언어팩을 사용한 기본 에디터 명령, 메뉴, 대화 상자 |
+| 워크벤치 | `out/vs/workbench/workbench.desktop.main.js` | 에이전트 패널, 대화 컨트롤, Rules / Workflows / Skills 레이블, 검토 및 터미널 정책 레이블 |
+| Jetski Agent | `out/jetskiAgent/main.js` | Agent security mode, 터미널 자동 실행, MCP 서버, hooks, workspaces, 로그인 레이블 |
+| 내장 확장 | `extensions/antigravity/package.json` | Antigravity 명령 제목, 에디터 이름, 설정 설명 |
+| 무결성 체크섬 | `product.json` | 수정된 파일에 대해 다시 계산된 SHA-256 체크섬 |
+
+각 패치 단계는 `.bak`가 아직 없을 때만 만들고, 현재 설치된 파일이 아니라 **그 백업에서** 번역된 파일을 만듭니다.
+
+## 문제 해결
+
+<details>
+<summary><strong>"The installation appears to be corrupt [Unsupported]" 배너</strong></summary>
+
+`npm run fix-checksums` (또는 `node src/fix-checksums.js`)를 실행하거나 `apply_all.bat`를 다시 실행하세요. 스크립트는 `product.json`에 나열된 SHA-256 체크섬을 다시 계산하고 새 값을 기록합니다.
+</details>
+
+<details>
+<summary><strong>Antigravity IDE를 업데이트했더니 UI가 다시 영어이거나 이전 버전처럼 보입니다</strong></summary>
+
+IDE 업데이트는 패치된 파일을 교체합니다. 모든 패치 단계는 첫 실행 때 저장한 `.bak`에서 다시 만들기 때문에, 업데이트 후 `apply_all.bat`를 다시 실행하면 번역된 **이전** 백업 버전이 다시 기록됩니다.
+
+업데이트된 설치를 패치하려면:
+
+1. Antigravity IDE를 종료합니다.
+2. IDE의 `resources/app` 폴더에서 오래된 백업을 삭제합니다: `out/nls.messages.json.bak`, `out/vs/workbench/workbench.desktop.main.js.bak`, `out/jetskiAgent/main.js.bak`, `extensions/antigravity/package.json.bak`, `product.json.bak`. 업데이트 후에는 이전 버전을 담고 있으므로 복원하지 마세요.
+3. `apply_all.bat`를 다시 실행합니다. 업데이트된 파일을 백업하고 그 파일을 번역합니다.
+</details>
+
+<details>
+<summary><strong>코어 패치가 한국어 언어팩을 찾지 못했다고 합니다</strong></summary>
+
+로그에는 `Korean language pack extension (ms-ceintl.vscode-language-pack-ko) not found.`가 표시됩니다. Antigravity IDE 안에 **Korean Language Pack for Visual Studio Code**를 설치한 뒤 패처를 다시 실행하세요. `src/apply.js`는 한 단계가 실패하면 멈추므로, 이후 단계는 아직 실행되지 않은 상태입니다.
+</details>
+
+<details>
+<summary><strong>Antigravity IDE 설치 디렉터리를 찾을 수 없습니다</strong></summary>
+
+스크립트는 `Antigravity IDE installation directory not found.`를 출력하고 검색한 경로를 나열합니다. Antigravity IDE가 [요구 사항](#요구-사항)에 나열된 Windows 위치 중 하나에 설치되어 있는지 확인하세요.
+</details>
+
+<details>
+<summary><strong>`node`를 인식할 수 없습니다</strong></summary>
+
+`apply_all.bat`와 `restore.bat`는 `node`를 호출합니다. Node.js 16 이상을 설치하고 새 Command Prompt를 열어 `node`가 `PATH`에 있도록 하세요.
+</details>
+
+## 프로젝트 구조
 
 ```
 antigravity-korean-langpack/
-├── apply_all.bat          # 원클릭 패치 (Windows)
-├── restore.bat            # 원클릭 복구 (Windows)
-├── package.json           # npm 스크립트: patch / restore / fix-checksums
+├── apply_all.bat          # One-click patch (Windows)
+├── restore.bat            # One-click restore (Windows)
+├── package.json           # npm scripts: patch / restore / fix-checksums
+├── README.md              # English
+├── README.ko.md           # 한국어
 └── src/
-    ├── apply.js           # 모든 패치 단계를 순서대로 실행
-    ├── restore.js         # .bak 백업으로 원본 복구
-    ├── fix-checksums.js   # product.json 체크섬 재계산
+    ├── apply.js           # Runs every patch step in order
+    ├── restore.js         # Copies original files back from .bak backups
+    ├── fix-checksums.js   # Recalculates product.json checksums
     ├── lib/
-    │   └── paths.js       # IDE 설치 경로 및 한국어 언어팩 탐색
+    │   └── paths.js       # Finds the IDE install and the Korean language pack
     └── patches/
         ├── core.js        # out/nls.messages.json
         ├── workbench.js   # out/vs/workbench/workbench.desktop.main.js
@@ -110,49 +181,10 @@ antigravity-korean-langpack/
         └── extension.js   # extensions/antigravity/package.json
 ```
 
----
+## 기여
 
-## 🛠️ 패치 대상 파일 안내
+번역 수정, 버그 제보, 추가 UI 문자열 요청을 환영합니다. [issue](https://github.com/homesweetlove/antigravity-korean-langpack/issues) 또는 pull request를 열어 주세요.
 
-| 대상 컴포넌트 | 파일 경로 | 설명 |
-| :--- | :--- | :--- |
-| **코어 메시지** | `out/nls.messages.json` | VS Code 기본 명령어, 메뉴, 대화상자 |
-| **워크벤치 메인** | `out/vs/workbench/workbench.desktop.main.js` | 에이전트 사이드바, 상태 표시줄, 제어 버튼 |
-| **Jetski Agent** | `out/jetskiAgent/main.js` | AI 에이전트 대화창, 보안 모드 및 실행 정책 |
-| **확장 프로그램** | `extensions/antigravity/package.json` | 내장 Antigravity 명령 및 환경설정 타이틀 |
-| **무결성 체크섬** | `product.json` | 손상 경고창을 방지하기 위한 해시 갱신 |
+## 라이선스
 
----
-
-## ❓ 자주 묻는 질문 (FAQ) & 문제 해결
-
-<details>
-<summary><strong>Q: "설치 파일이 손상된 것 같습니다 [지원되지 않음]" 알림이 떠요.</strong></summary>
-
-> `node src/fix-checksums.js`를 실행하거나 `apply_all.bat`를 다시 실행하세요. 수정된 파일의 SHA-256 해시를 `product.json`에 동기화하여 경고를 제거합니다.
-</details>
-
-<details>
-<summary><strong>Q: Antigravity IDE를 업데이트했더니 다시 영어로 바뀌었어요.</strong></summary>
-
-> IDE가 새 버전으로 업데이트되면 코어 파일들이 새로 덮어씌워집니다. 업데이트 후 `apply_all.bat`를 한 번 더 실행해 주시면 다시 한글화가 적용됩니다.
-</details>
-
-<details>
-<summary><strong>Q: Core 패치 중 언어팩을 찾을 수 없다는 에러가 발생해요.</strong></summary>
-
-> Antigravity IDE 내부의 확장 프로그램 마켓플레이스에서 **Korean Language Pack for Visual Studio Code**를 먼저 설치했는지 확인해 주세요.
-</details>
-
----
-
-## 🤝 기여 (Contributing)
-
-번역 제안, 버그 제보, 추가 UI 번역 요청은 언제든 환영합니다!  
-[Issues](https://github.com/homesweetlove/antigravity-korean-langpack/issues)를 등록하거나 Pull Request를 자유롭게 남겨주세요.
-
----
-
-## 📄 라이선스
-
-이 프로젝트는 [MIT License](LICENSE)에 따라 자유롭게 사용할 수 있습니다.
+[MIT License](LICENSE). 이 프로젝트는 Google과 제휴되어 있지 않습니다.
